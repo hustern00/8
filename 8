@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С 8 Марта!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>С 8 Марта!</h1>
+  <p>Дорогие Жаныл, Фатима и Томирис, поздравляем вас с женским праздником!</p>
+  
+  <!-- Кнопки -->
+  <div class="buttons">
+    <button id="btn-janil" class="fancy-btn">Жаныл</button>
+    <button id="btn-fatima" class="fancy-btn">Фатима</button>
+    <button id="btn-tomiris" class="fancy-btn">Томирис</button>
+  </div>
+  
+  <!-- Текст пожеланий -->
+  <div id="message" class="hidden"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+/* Общие стили */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #ffccff, #ccffff);
+  color: #333;
+  overflow: hidden;
+  height: 100vh;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-top: 20px;
+  color: #9600a1;
+  animation: fadeIn 2s ease-in;
+}
+
+p {
+  font-size: 1.2rem;
+  margin: 10px 20px;
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Кнопки */
+.fancy-btn {
+  background: linear-gradient(to right, #ff69b4, #ff1493);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+}
+
+.fancy-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Сообщение */
+#message {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Кнопки
+  const btnJanil = document.getElementById("btn-janil");
+  const btnFatima = document.getElementById("btn-fatima");
+  const btnTomiris = document.getElementById("btn-tomiris");
+
+  // Сообщение
+  const messageEl = document.getElementById("message");
+
+  // Музыкальные файлы
+  const music = {
+    janil: new Audio("janil.mp3"),
+    fatima: new Audio("fatima.mp3"),
+    tomiris: new Audio("tomiris.mp3")
+  };
+
+  // Функция для показа сообщения и проигрывания музыки
+  const showMessage = (name, text) => {
+    // Остановить предыдущее воспроизведение
+    Object.values(music).forEach((track) => track.pause());
+    // Установить сообщение
+    messageEl.textContent = text;
+    messageEl.classList.remove("hidden");
+    // Проиграть соответствующую музыку
+    music[name].currentTime = 0;
+    music[name].play();
+  };
+
+  // Обработчики кнопок
+  btnJanil.addEventListener("click", () => showMessage("janil", "Мама Жаныл, с 8 Марта! Желаем счастья, здоровья и вдохновения!"));
+  btnFatima.addEventListener("click", () => showMessage("fatima", "Дорогая Фатима, с праздником! Пусть в жизни будет только добро и свет!"));
+  btnTomiris.addEventListener("click", () => showMessage("tomiris", "Милая Томирис, желаем радости, успехов и исполнения желаний!"));
+});
+
+
